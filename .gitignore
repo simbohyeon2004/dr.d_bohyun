@@ -1,0 +1,11 @@
+/.env
+/.env.example
+/.venv
+/1219.sql
+/app_old
+/gitignore
+/requirements.txt
+/scripts
+/sql
+/test_db.py
+/venv

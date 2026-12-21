@@ -62,13 +62,13 @@ FIELD_LABELS = {
 HTTP_MESSAGES = {404: "요청한 주소를 찾을 수 없습니다.", 405: "허용되지 않는 요청 방식입니다."}
 # DB 오류 코드별 응답
 DB_ERRORS = {
-    "ORA-00001": (409, "이미 등록된 정보입니다. 다시 시도해주세요."),   # UNIQUE·PK 중복
-    "ORA-12899": (400, "입력값이 너무 길어요."),                               # 컬럼 크기 초과
-    "ORA-02291": (409, "연결된 정보가 없어서 저장할 수 없어요."),              # FK 부모 없음
-    "ORA-02292": (409, "연결된 정보가 있어서 지울 수 없어요."),                # FK 자식 있음
+    "ORA-00001": (409, "이미 등록된 정보입니다. 다시 시도해 주십시오."),           # UNIQUE·PK 중복
+    "ORA-12899": (400, "입력값이 너무 깁니다. 다시 입력해 주십시오."),                             # 컬럼 크기 초과
+    "ORA-02291": (409, "연결된 정보가 없어서 저장할 수 없습니다."),              # FK 부모 없음
+    "ORA-02292": (409, "연결된 정보가 있어서 지울 수 없습니다."),                # FK 자식 있음
 }
-DB_DOWN = (503, "DB에 연결할 수 없어요. 잠시 후 다시 시도해요.")
-SERVER_ERROR = (500, "서버 오류가 발생했어요. 잠시 후 다시 시도해요.")
+DB_DOWN = (503, "DB에 연결할 수 없습니다. 잠시 후 다시 시도해 주십시오.")
+SERVER_ERROR = (500, "서버 오류가 발생했습니다. 잠시 후 다시 시도해 주십시오.")
 
 
 def _fail(status_code: int, message: str) -> JSONResponse:
@@ -87,7 +87,7 @@ def _validation_error(request: Request, exc: RequestValidationError):
         label = FIELD_LABELS.get(field, field)
         if label and label not in labels:
             labels.append(label)
-    return _fail(422, f"입력값을 확인해요: {', '.join(labels)}" if labels else "요청 형식이 올바르지 않아요.")
+    return _fail(422, f"입력값을 확인해 주십시오: {', '.join(labels)}" if labels else "요청 형식이 올바르지 않습니다.")
 
 
 def _http_error(request: Request, exc: StarletteHTTPException):

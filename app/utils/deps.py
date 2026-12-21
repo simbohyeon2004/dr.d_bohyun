@@ -33,7 +33,7 @@ def get_current_member(
     token = credentials.credentials
     member_id = token_store.get_member_id(token)
     if member_id is None:
-        raise UnauthorizedError("로그인이 만료되었거나 올바르지 않습니다. 다시 로그인하세요.")
+        raise UnauthorizedError("로그인이 만료되었거나 올바르지 않습니다. 다시 로그인하십시오.")
 
     # 3) 로그인한 회원 정보 돌려주기
     return CurrentMember(member_id=member_id, token=token)

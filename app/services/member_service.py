@@ -28,14 +28,14 @@ from app.utils.exceptions import (
 from app.utils.security import hash_password, verify_password
 
 # ----------------------------------------------------------------- 메시지 (화면 문구와 같게)
-DUPLICATE_MESSAGE = "이미 등록된 군번이에요. 비밀번호를 잊었다면 재설정을 요청해요."
-AGREE_MESSAGE = "보안 서약에 동의해야 신청할 수 있어요."
-LOGIN_FAIL_MESSAGE = "군번과 비밀번호를 확인해 주세요."      # 군번이 없을 때와 비밀번호가 틀렸을 때 똑같이
-LOCKED_MESSAGE = "5번 틀려서 계정이 잠겼어요. 비밀번호 재설정 요청으로 잠금 해제를 요청해요."
-INACTIVE_MESSAGE = "로그인할 수 없는 계정이에요. 관리자에게 문의해요."
-NOT_FOUND_MESSAGE = "회원 정보를 찾을 수 없어요."
-WRONG_CURRENT_PW_MESSAGE = "지금 비밀번호가 맞지 않아요."
-SAME_PW_MESSAGE = "새 비밀번호가 지금 비밀번호와 같아요. 다른 비밀번호로 바꿔요."
+DUPLICATE_MESSAGE = "이미 등록된 군번이입니다. 비밀번호를 잊었다면 재설정을 요청하십시오."
+AGREE_MESSAGE = "보안 서약에 동의해야 신청할 수 있습니다."
+LOGIN_FAIL_MESSAGE = "군번과 비밀번호를 확인해 주십시오."      # 군번이 없을 때와 비밀번호가 틀렸을 때 똑같이
+LOCKED_MESSAGE = "5번 틀려서 계정이 잠겼습니다. 잠금을 해제하려면 비밀번호 재설정을 요청하십시오."
+INACTIVE_MESSAGE = "로그인할 수 없는 계정입니다. 관리자에게 문의하십시오."
+NOT_FOUND_MESSAGE = "회원 정보를 찾을 수 없습니다."
+WRONG_CURRENT_PW_MESSAGE = "비밀번호가 맞지 않습니다."
+SAME_PW_MESSAGE = "새 비밀번호가 현재 비밀번호와 같습니다. 다시 입력해 주십시오."
 
 # 없는 군번일 때도 비밀번호 확인에 같은 시간이 걸리게 쓰는 가짜 해시 (서버 켤 때 한 번 만듦)
 _DUMMY_HASH = hash_password("dummy-password-1!")

@@ -58,11 +58,11 @@ def get_me(current: CurrentMember = Depends(get_current_member)):
 @router.put("/me", response_model=ApiResponse[MemberResponse], summary="내 정보 수정 (이름·계급·소속)")
 def update_me(req: MemberUpdateRequest, current: CurrentMember = Depends(get_current_member)):
     """회원 번호는 화면이 보낸 값이 아니라 토큰에서 꺼낸 값만 사용"""
-    return ApiResponse.ok(member_service.update_my_info(current.member_id, req), "내 정보를 바꿨어요.")
+    return ApiResponse.ok(member_service.update_my_info(current.member_id, req), "정보를 수정했습니다.")
 
 
 @router.put("/me/password", response_model=ApiResponse[None], summary="비밀번호 변경")
 def change_password(req: PasswordChangeRequest, current: CurrentMember = Depends(get_current_member)):
     """바꾸면 지금 토큰을 포함한 기존 토큰이 모두 무효 → 다시 로그인"""
     member_service.change_password(current.member_id, req)
-    return ApiResponse.ok(message="비밀번호를 바꿨어요. 새 비밀번호로 다시 로그인해요.")
+    return ApiResponse.ok(message="비밀번호를 바꿨습니다. 새 비밀번호로 다시 로그인 하십시오.")

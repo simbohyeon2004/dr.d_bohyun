@@ -15,7 +15,10 @@ from app import config
 
 # 로그아웃한 토큰 목록: key = 토큰 문자열, value = 그 토큰의 만료 시각
 _revoked: dict[str, datetime] = {}
+
+################################################################################
 _lock = Lock()  # 여러 요청이 동시에 _revoked를 고치지 못하게
+################################################################################
 
 
 def _now() -> datetime:
@@ -78,19 +81,29 @@ def delete_tokens_of_member(member_id: int) -> None:
         _revoked_before_ms[member_id] = _now_ms()
 
 
+
+######################################################################
 def clear_all_tokens() -> None:
     """로그아웃 목록·무효 기준 비우기 (테스트용)"""
     with _lock:
         _revoked.clear()
         _revoked_before_ms.clear()
+######################################################################
+
+
 
 
 # 로그아웃한 토큰 목록: key = 토큰 문자열, value = 그 토큰의 만료 시각
 _revoked: dict[str, datetime] = {}
 # 회원별 무효 기준 시각(밀리초): 이 시각 이전에 발급된 토큰은 무효 (비밀번호 변경 시 기록)
 _revoked_before_ms: dict[int, int] = {}
-_lock = Lock()  # 여러 요청이 동시에 _revoked를 고치지 못하게
 
+
+
+
+################################################################################
+_lock = Lock()  # 여러 요청이 동시에 _revoked를 고치지 못하게
+################################################################################
 
 def _now() -> datetime:
     return datetime.now(timezone.utc)

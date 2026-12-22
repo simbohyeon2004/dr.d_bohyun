@@ -74,7 +74,7 @@ def update_info(conn: oracledb.Connection, member_id: int, name: str, rank: str,
         cur.execute("""
             UPDATE member
             SET name = :name, rank_cd = :rank, unit = :unit
-                -- , updated_at = SYSTIMESTAMP   -- TODO: UPDATED_AT 추가되면 주석 제거            
+                --, updated_at = SYSTIMESTAMP           
             WHERE member_id = :member_id
         """, name=name, rank=rank, unit=unit, member_id=member_id)
         return cur.rowcount
@@ -88,7 +88,7 @@ def update_password(conn: oracledb.Connection, member_id: int, password_hash: st
         cur.execute("""
             UPDATE member
             SET password_hash = :password_hash
-                -- , updated_at = SYSTIMESTAMP   -- TODO: UPDATED_AT 추가되면 주석 제거            
+                --, updated_at = SYSTIMESTAMP        
             WHERE member_id = :member_id
         """, password_hash=password_hash, member_id=member_id)
         return cur.rowcount

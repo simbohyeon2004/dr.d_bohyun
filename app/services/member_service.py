@@ -28,7 +28,7 @@ from app.utils.exceptions import (
 from app.utils.security import hash_password, verify_password
 
 # ----------------------------------------------------------------- 메시지 (화면 문구와 같게)
-DUPLICATE_MESSAGE = "이미 등록된 군번이입니다. 비밀번호를 잊었다면 재설정을 요청하십시오."
+DUPLICATE_MESSAGE = "이미 등록된 군번입니다. 비밀번호를 잊었다면 재설정을 요청하십시오."
 AGREE_MESSAGE = "보안 서약에 동의해야 신청할 수 있습니다."
 LOGIN_FAIL_MESSAGE = "군번과 비밀번호를 확인해 주십시오."      # 군번이 없을 때와 비밀번호가 틀렸을 때 똑같이
 LOCKED_MESSAGE = "5번 틀려서 계정이 잠겼습니다. 잠금을 해제하려면 비밀번호 재설정을 요청하십시오."
@@ -59,7 +59,7 @@ def signup(req: MemberCreateRequest) -> MemberResponse:
             raise ConflictError(DUPLICATE_MESSAGE)
         vo = MemberVO(
             member_id=None, service_no=req.service_no, password_hash=password_hash,
-            name=req.name, rank=req.rank, unit=req.unit, role=req.role, status="ACTIVE",
+            name=req.name, rank=req.rank, unit=req.unit, role=req.role, status="PENDING", ######################### 검토 필요
         )
         new_id = member_dao.insert(conn, vo)
         saved = member_dao.find_by_id(conn, new_id)   # DB가 채운 값(가입 시각 등)까지 다시 읽기

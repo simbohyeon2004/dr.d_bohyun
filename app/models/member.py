@@ -17,8 +17,8 @@ class MemberVO:
     rank: str                      # 계급
     unit: str                      # 소속 부대
     role: str = "USER"             # USER / ADMIN
-    status: str = "ACTIVE"         # ACTIVE / LOCKED
+    status: str = "ACTIVE"         # ACTIVE / PENDING / LOCKED
     fail_count: int = 0            # 비밀번호 연속 오류 횟수
     last_login_at: datetime | None = None
     created_at: datetime | None = None
-    updated_at: datetime | None = None
+    updated_at: datetime | None = None ########################################

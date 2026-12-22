@@ -94,7 +94,7 @@ class MemberResponse(BaseModel):
     last_login_at: datetime | None = None
     created_at: datetime | None = None
     updated_at: datetime | None = None   # TODO: MEMBER에 UPDATED_AT 추가 전까지 항상 None
-
+########################################################################################################################
 
 class LoginResponse(BaseModel):
     """로그인 성공 응답. 화면은 access_token을 Authorization: Bearer <토큰> 헤더로 보냄"""
